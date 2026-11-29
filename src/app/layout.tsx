@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-svh bg-paper text-ink">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <SiteHeader />
         {children}
       </body>
     </html>

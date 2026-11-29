@@ -7,7 +7,6 @@ import {
 import { ArrowUpRight, Download, Mail } from "@/components/icons";
 import { ProjectList } from "@/components/project-list";
 import { SectionHeading } from "@/components/section-heading";
-import { SiteHeader } from "@/components/site-header";
 import { SkillGrid } from "@/components/skill-grid";
 import { SocialLinks } from "@/components/social-links";
 import { alsoFamiliar } from "@/data/skills";
@@ -16,8 +15,6 @@ import { site } from "@/data/site";
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-
       <main id="top" className="mx-auto w-full max-w-[704px] px-4 sm:px-8">
         <section id="about" className="pt-6 sm:pt-8">
           <div className="profile-avatar mb-5">
