@@ -1,73 +1,50 @@
+"use client";
+
+import { useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
+import { ProjectCarousel } from "@/components/project-carousel";
 import { projects } from "@/data/projects";
 
 export function ProjectList() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
   return (
-    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      {projects.map((project) => {
-        const isLive = project.links.some((link) =>
-          link.label.toLowerCase().includes("live"),
-        );
-
-        return (
-          <article
+    <>
+      <div className="mt-4 grid gap-2">
+        {projects.map((project, index) => (
+          <button
             key={project.name}
-            className="flex flex-col rounded-lg border border-line bg-surface p-3 transition-colors hover:border-accent/35"
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-haspopup="dialog"
+            aria-expanded={activeIndex === index}
+            className="group grid w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-line bg-surface px-3 py-3 text-left transition-colors hover:border-accent/35 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:px-4"
           >
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="text-[15px] font-medium leading-6 text-ink">
-                <a
-                  href={project.links[0]?.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                >
-                  {project.name}
-                </a>
-              </h3>
+            <span
+              className="text-[11px] leading-none text-muted transition-colors group-hover:text-accent"
+              aria-hidden="true"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0 text-[14px] font-medium leading-5 text-ink transition-colors group-hover:text-accent sm:text-[15px] sm:leading-6">
+              {project.name}
+            </span>
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-muted transition-colors group-hover:text-ink">
+              <span className="hidden sm:inline">Details</span>
+              <ArrowUpRight className="size-3.5 text-muted transition-colors group-hover:text-accent" />
+            </span>
+          </button>
+        ))}
+      </div>
 
-              <span
-                className={
-                  isLive
-                    ? "inline-flex h-5 shrink-0 items-center gap-1 rounded-full border border-accent/25 bg-accent-soft px-2 text-[10px] uppercase tracking-wide text-accent-ink"
-                    : "inline-flex h-5 shrink-0 items-center rounded-full border border-line bg-surface-2 px-2 text-[10px] uppercase tracking-wide text-muted"
-                }
-              >
-                {isLive ? (
-                  <span
-                    className="size-1 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                {isLive ? "Live" : "Open source"}
-              </span>
-            </div>
-
-            <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              {project.blurb}
-            </p>
-
-            <p className="mt-2 text-[12px] leading-5 text-muted">
-              {project.stack.slice(0, 4).join(" · ")}
-            </p>
-
-            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3">
-              {project.links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                >
-                  {link.label}
-                  <ArrowUpRight className="size-3" />
-                </a>
-              ))}
-            </div>
-          </article>
-        );
-      })}
-    </div>
+      {activeIndex !== null ? (
+        <ProjectCarousel
+          projects={projects}
+          index={activeIndex}
+          onIndexChange={setActiveIndex}
+          onClose={() => setActiveIndex(null)}
+        />
+      ) : null}
+    </>
   );
 }
