@@ -5,8 +5,29 @@ import { ArrowUpRight } from "@/components/icons";
 import { ProjectCarousel } from "@/components/project-carousel";
 import { projects } from "@/data/projects";
 
+type ActiveProject = {
+  index: number;
+  mode: "hover" | "pinned";
+};
+
 export function ProjectList() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [active, setActive] = useState<ActiveProject | null>(null);
+
+  function previewProject(index: number) {
+    setActive((current) =>
+      current?.mode === "pinned" ? current : { index, mode: "hover" },
+    );
+  }
+
+  function clearPreview(index: number) {
+    setActive((current) =>
+      current?.mode === "hover" && current.index === index ? null : current,
+    );
+  }
+
+  function openProject(index: number) {
+    setActive({ index, mode: "pinned" });
+  }
 
   return (
     <>
@@ -15,9 +36,15 @@ export function ProjectList() {
           <button
             key={project.name}
             type="button"
-            onClick={() => setActiveIndex(index)}
+            onClick={() => openProject(index)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") previewProject(index);
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") clearPreview(index);
+            }}
             aria-haspopup="dialog"
-            aria-expanded={activeIndex === index}
+            aria-expanded={active?.index === index && active.mode === "pinned"}
             className="group grid w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-line bg-surface px-3 py-3 text-left transition-colors hover:border-accent/35 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:px-4"
           >
             <span
@@ -30,7 +57,7 @@ export function ProjectList() {
               <span className="block text-[14px] font-medium leading-5 text-ink transition-colors group-hover:text-accent sm:text-[15px] sm:leading-6">
                 {project.name}
               </span>
-              <span className="mt-1.5 inline-flex max-w-full rounded-[3px] bg-[#23483f] px-1.5 py-0.5 text-[10px] leading-4 text-[#eef7f3] sm:text-[11px]">
+              <span className="mt-0.5 block text-[11px] leading-4 text-ink">
                 {project.detail}
               </span>
             </span>
@@ -42,12 +69,17 @@ export function ProjectList() {
         ))}
       </div>
 
-      {activeIndex !== null ? (
+      {active ? (
         <ProjectCarousel
           projects={projects}
-          index={activeIndex}
-          onIndexChange={setActiveIndex}
-          onClose={() => setActiveIndex(null)}
+          index={active.index}
+          preview={active.mode === "hover"}
+          onIndexChange={(index) =>
+            setActive((current) =>
+              current ? { ...current, index } : current,
+            )
+          }
+          onClose={() => setActive(null)}
         />
       ) : null}
     </>

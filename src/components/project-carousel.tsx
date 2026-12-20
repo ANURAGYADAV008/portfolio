@@ -12,6 +12,7 @@ import type { Project } from "@/data/projects";
 type ProjectCarouselProps = {
   projects: readonly Project[];
   index: number;
+  preview?: boolean;
   onIndexChange: (index: number) => void;
   onClose: () => void;
 };
@@ -19,6 +20,7 @@ type ProjectCarouselProps = {
 export function ProjectCarousel({
   projects,
   index,
+  preview = false,
   onIndexChange,
   onClose,
 }: ProjectCarouselProps) {
@@ -40,6 +42,8 @@ export function ProjectCarousel({
   );
 
   useEffect(() => {
+    if (preview) return;
+
     const previouslyFocused =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -53,13 +57,15 @@ export function ProjectCarousel({
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
-  }, []);
+  }, [preview]);
 
   useEffect(() => {
     contentRef.current?.scrollTo({ top: 0 });
   }, [index]);
 
   useEffect(() => {
+    if (preview) return;
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -110,7 +116,7 @@ export function ProjectCarousel({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goTo, index, onClose]);
+  }, [goTo, index, onClose, preview]);
 
   const project = projects[index];
   if (!project) return null;
@@ -122,7 +128,12 @@ export function ProjectCarousel({
     direction > 0 ? "project-slide-right" : "project-slide-left";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+    <div
+      aria-hidden={preview || undefined}
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 ${
+        preview ? "pointer-events-none" : ""
+      }`}
+    >
       <button
         type="button"
         tabIndex={-1}
@@ -133,10 +144,11 @@ export function ProjectCarousel({
 
       <div
         ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-carousel-title"
-        tabIndex={-1}
+        role={preview ? undefined : "dialog"}
+        aria-modal={preview ? undefined : true}
+        aria-labelledby={preview ? undefined : "project-carousel-title"}
+        inert={preview}
+        tabIndex={preview ? undefined : -1}
         className="relative z-10 flex max-h-[min(88svh,760px)] w-full max-w-[704px] flex-col overflow-hidden rounded-lg border border-line bg-paper shadow-[0_24px_80px_rgba(0,0,0,0.16)] focus:outline-none dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3 sm:px-6">
