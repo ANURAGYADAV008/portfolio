@@ -13,12 +13,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
   description:
-    "Software developer focused on backend engineering and applied AI. Building RAG systems, LangGraph agents, and full-stack products.",
+    "Software developer focused on backend engineering and applied AI. Building LLM inference engines, RAG systems, LangGraph agents, and full-stack products.",
   authors: [{ name: site.name }],
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description:
-      "Backend engineering and applied AI — RAG systems, agentic workflows, and full-stack products.",
+      "Backend engineering and applied AI — LLM inference engines, RAG systems, agentic workflows, and full-stack products.",
     type: "website",
   },
 };

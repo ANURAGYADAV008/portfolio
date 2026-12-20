@@ -43,7 +43,10 @@ export default function Home() {
             <p>
               {site.role} based in {site.location}.
             </p>
-            <p>I build backend &amp; AI systems — RAG pipelines, agents, APIs.</p>
+            <p>
+              I build backend &amp; AI systems — LLM inference engines, RAG
+              pipelines, agents, APIs.
+            </p>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">

@@ -14,7 +14,12 @@ export const site = {
   monogram: "AY",
   role: "Software Developer",
   focus: "Backend engineering & applied AI",
-  focusAreas: ["RAG systems", "LangGraph agents", "LLM fine-tuning"],
+  focusAreas: [
+    "LLM inference engines",
+    "RAG systems",
+    "LangGraph agents",
+    "LLM fine-tuning",
+  ],
   location: "Greater Noida, India",
   availability: "Open to work",
   tagline:
@@ -30,7 +35,7 @@ export const site = {
   },
   summary: [
     "I'm a software developer focused on backend engineering and applied AI. I like the parts of a product that have to hold up: retrieval pipelines, agent workflows, APIs, data models, and the interface on top.",
-    "Recently I've been building RAG systems with hybrid search, LangGraph agents, and fine-tuned small language models. I care about clean APIs, good data models, and the unglamorous details that make a product feel solid.",
+    "Recently I've been building LLM inference engines, RAG systems with hybrid search, LangGraph agents, and fine-tuned small language models. I care about clean APIs, good data models, and the unglamorous details that make a product feel solid.",
   ],
   stats: [
     { value: "1,000+", label: "DSA problems solved" },
