@@ -14,6 +14,7 @@ type ProjectCarouselProps = {
   index: number;
   preview?: boolean;
   onIndexChange: (index: number) => void;
+  onPin: () => void;
   onClose: () => void;
 };
 
@@ -22,6 +23,7 @@ export function ProjectCarousel({
   index,
   preview = false,
   onIndexChange,
+  onPin,
   onClose,
 }: ProjectCarouselProps) {
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -128,27 +130,22 @@ export function ProjectCarousel({
     direction > 0 ? "project-slide-right" : "project-slide-left";
 
   return (
-    <div
-      aria-hidden={preview || undefined}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 ${
-        preview ? "pointer-events-none" : ""
-      }`}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <button
         type="button"
         tabIndex={-1}
-        aria-label="Close project details"
-        onClick={onClose}
+        aria-label={preview ? "Open project details" : "Close project details"}
+        onClick={preview ? onPin : onClose}
         className="absolute inset-0 cursor-default bg-black/45 backdrop-blur-[2px] dark:bg-black/75"
       />
 
       <div
         ref={dialogRef}
-        role={preview ? undefined : "dialog"}
+        data-project-carousel
+        role="dialog"
         aria-modal={preview ? undefined : true}
-        aria-labelledby={preview ? undefined : "project-carousel-title"}
-        inert={preview}
-        tabIndex={preview ? undefined : -1}
+        aria-labelledby="project-carousel-title"
+        tabIndex={-1}
         className="relative z-10 flex max-h-[min(88svh,760px)] w-full max-w-[704px] flex-col overflow-hidden rounded-lg border border-line bg-paper shadow-[0_24px_80px_rgba(0,0,0,0.16)] focus:outline-none dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3 sm:px-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { ProjectCarousel } from "@/components/project-carousel";
 import { projects } from "@/data/projects";
@@ -12,26 +12,64 @@ type ActiveProject = {
 
 export function ProjectList() {
   const [active, setActive] = useState<ActiveProject | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const isHoverPreview = active?.mode === "hover";
 
   function previewProject(index: number) {
-    setActive((current) =>
-      current?.mode === "pinned" ? current : { index, mode: "hover" },
-    );
-  }
-
-  function clearPreview(index: number) {
-    setActive((current) =>
-      current?.mode === "hover" && current.index === index ? null : current,
-    );
+    setActive((current) => current ?? { index, mode: "hover" });
   }
 
   function openProject(index: number) {
     setActive({ index, mode: "pinned" });
   }
 
+  useEffect(() => {
+    if (!isHoverPreview) return;
+
+    function isInside(element: HTMLElement | null, x: number, y: number) {
+      if (!element) return false;
+
+      const rect = element.getBoundingClientRect();
+      return (
+        x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom
+      );
+    }
+
+    function handlePointerMove(event: PointerEvent) {
+      const list = listRef.current;
+      const panel = document.querySelector<HTMLElement>(
+        "[data-project-carousel]",
+      );
+
+      if (
+        !isInside(list, event.clientX, event.clientY) &&
+        !isInside(panel, event.clientX, event.clientY)
+      ) {
+        setActive((current) =>
+          current?.mode === "hover" ? null : current,
+        );
+      }
+    }
+
+    function handlePointerLeave() {
+      setActive((current) => (current?.mode === "hover" ? null : current));
+    }
+
+    window.addEventListener("pointermove", handlePointerMove);
+    document.documentElement.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        handlePointerLeave,
+      );
+    };
+  }, [isHoverPreview]);
+
   return (
     <>
-      <div className="mt-4 grid gap-2">
+      <div ref={listRef} className="mt-4 grid gap-2">
         {projects.map((project, index) => (
           <button
             key={project.name}
@@ -39,9 +77,6 @@ export function ProjectList() {
             onClick={() => openProject(index)}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") previewProject(index);
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") clearPreview(index);
             }}
             aria-haspopup="dialog"
             aria-expanded={active?.index === index && active.mode === "pinned"}
@@ -77,6 +112,11 @@ export function ProjectList() {
           onIndexChange={(index) =>
             setActive((current) =>
               current ? { ...current, index } : current,
+            )
+          }
+          onPin={() =>
+            setActive((current) =>
+              current ? { ...current, mode: "pinned" } : current,
             )
           }
           onClose={() => setActive(null)}
