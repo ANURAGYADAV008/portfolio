@@ -49,6 +49,36 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    name: "mini-vllm",
+    year: "2026",
+    blurb:
+      "A from-scratch LLM inference engine that serves Llama and Qwen models behind a FastAPI server.",
+    points: [
+      "Paged KV cache with prefix caching to reuse shared prompts and cut memory waste.",
+      "Continuous batching keeps the GPU busy across concurrent requests instead of processing them one at a time.",
+      "CUDA graphs for low-overhead decode, with a FlashAttention path and PyTorch fallback.",
+      "Supports llama, qwen2, qwen3, and qwen3_moe architectures, with a CLI for serving and generation.",
+    ],
+    stack: [
+      "Python",
+      "PyTorch",
+      "CUDA",
+      "FlashAttention",
+      "FastAPI",
+      "Hugging Face",
+    ],
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/ANURAGYADAV008/mini-vllm",
+      },
+      {
+        label: "Benchmarks",
+        href: "https://github.com/ANURAGYADAV008/mini-vllm-benchmark-report",
+      },
+    ],
+  },
+  {
     name: "SketchWaves",
     year: "2025",
     blurb:
