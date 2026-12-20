@@ -26,8 +26,13 @@ export function ProjectList() {
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="min-w-0 text-[14px] font-medium leading-5 text-ink transition-colors group-hover:text-accent sm:text-[15px] sm:leading-6">
-              {project.name}
+            <span className="min-w-0">
+              <span className="block text-[14px] font-medium leading-5 text-ink transition-colors group-hover:text-accent sm:text-[15px] sm:leading-6">
+                {project.name}
+              </span>
+              <span className="mt-1.5 inline-flex max-w-full rounded-[3px] bg-[#23483f] px-1.5 py-0.5 text-[10px] leading-4 text-[#eef7f3] sm:text-[11px]">
+                {project.detail}
+              </span>
             </span>
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-muted transition-colors group-hover:text-ink">
               <span className="hidden sm:inline">Details</span>
