@@ -30,7 +30,6 @@ export const site = {
   githubUrl: "https://github.com/ANURAGYADAV008",
   education: {
     degree: "B.Tech CSE (Data Science)",
-    school: "Galgotias College, Greater Noida",
     period: "2023 — 2027",
   },
   summary: [
