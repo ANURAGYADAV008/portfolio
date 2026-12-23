@@ -76,7 +76,7 @@ export default function Home() {
           </p>
 
           <p className="mt-2 text-[13px] leading-6 text-muted">
-            {site.education.degree} · {site.education.school} ·{" "}
+            {site.education.degree} ·{" "}
             {site.education.period}
           </p>
 
