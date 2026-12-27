@@ -2,6 +2,8 @@ import type { BrandIconSlug } from "@/data/brand-icons";
 
 export type SkillIconName = BrandIconSlug | "server" | "voice";
 
+export type SkillGroupIcon = "code" | "server" | "cpu" | "terminal";
+
 export type Skill = {
   name: string;
   icon: SkillIconName;
@@ -10,6 +12,7 @@ export type Skill = {
 export type SkillGroup = {
   label: string;
   caption: string;
+  icon: SkillGroupIcon;
   skills: readonly Skill[];
 };
 
@@ -17,6 +20,7 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     label: "Frontend",
     caption: "Interfaces & state",
+    icon: "code",
     skills: [
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextdotjs" },
@@ -29,6 +33,7 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     label: "Backend",
     caption: "APIs & data",
+    icon: "server",
     skills: [
       { name: "Node.js", icon: "nodedotjs" },
       { name: "Express", icon: "express" },
@@ -43,6 +48,7 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     label: "AI/ML",
     caption: "Models & retrieval",
+    icon: "cpu",
     skills: [
       { name: "PyTorch", icon: "pytorch" },
       { name: "Hugging Face", icon: "huggingface" },
@@ -57,6 +63,7 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     label: "Tools & DevOps",
     caption: "Ship & run",
+    icon: "terminal",
     skills: [
       { name: "Docker", icon: "docker" },
       { name: "Vercel", icon: "vercel" },
