@@ -93,7 +93,6 @@ export default function Home() {
           <SectionHeading
             label="Tech stack"
             description="The tools I use for personal and client work:"
-            labelClassName="bg-linear-to-r from-sky-700 via-violet-700 to-amber-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-violet-400 dark:to-amber-300"
           />
           <div className="mt-4">
             <SkillGrid />
