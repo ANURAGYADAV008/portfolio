@@ -16,13 +16,22 @@ const GROUP_ICONS: Record<
   terminal: Terminal,
 };
 
+const GROUP_TONES: Record<SkillGroupIcon, string> = {
+  code: "text-sky-700 dark:text-sky-400",
+  server: "text-emerald-700 dark:text-emerald-400",
+  cpu: "text-violet-700 dark:text-violet-400",
+  terminal: "text-amber-700 dark:text-amber-400",
+};
+
 function SkillGroupRow({ group }: { group: SkillGroup }) {
   const Icon = GROUP_ICONS[group.icon];
 
   return (
     <div>
-      <p className="flex items-center gap-1.5 text-[13px] font-medium leading-5 text-ink">
-        <Icon className="size-3.5 shrink-0 text-muted" />
+      <p
+        className={`flex items-center gap-1.5 text-[13px] font-semibold leading-5 ${GROUP_TONES[group.icon]}`}
+      >
+        <Icon className="size-4 shrink-0" />
         {group.label}
       </p>
       <p className="mt-1 text-[13px] leading-6 text-muted">
